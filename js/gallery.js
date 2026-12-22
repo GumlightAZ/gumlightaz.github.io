@@ -7,7 +7,10 @@
   /* Shoot buttons: one for each .shoot, named after its title. */
 
   document.querySelectorAll(".shoots").forEach(function (group) {
-    const shoots = Array.from(group.querySelectorAll(".shoot"));
+    const shoots = Array.from(group.querySelectorAll(".shoot")).filter(function (shoot) {
+      return shoot.querySelector(".photo");
+    });
+    if (!shoots.length) return;
     const tabs = document.createElement("div");
     tabs.className = "tabs";
 

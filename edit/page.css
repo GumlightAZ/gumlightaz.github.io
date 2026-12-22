@@ -1,0 +1,73 @@
+/* Extra styles for the page while it is being edited. */
+
+.photo,
+.hero-photo {
+  cursor: pointer;
+}
+
+.photo:hover,
+.photo.chosen,
+.photo.drop {
+  outline: 4px solid #1b5f86;
+  outline-offset: -4px;
+}
+
+.photo:hover img,
+.photo.drop img {
+  opacity: 0.85;
+}
+
+[contenteditable] {
+  border-radius: 2px;
+  cursor: text;
+}
+
+[contenteditable]:hover {
+  box-shadow: 0 0 0 2px #1b5f86;
+}
+
+[contenteditable]:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px #1b5f86;
+}
+
+.group:not(:has(.photo)),
+.shoot:not(:has(.photo)) {
+  display: grid;
+}
+
+.shoot + .shoot {
+  margin-top: 28px;
+}
+
+.globe canvas {
+  display: none;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--gap);
+}
+
+.tools button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #1b5f86;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1b5f86;
+  font: 500 15px/1.2 var(--font-text);
+}
+
+.tools button:hover {
+  background: #1b5f86;
+  color: #ffffff;
+}
+
+.hero .tools {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+}

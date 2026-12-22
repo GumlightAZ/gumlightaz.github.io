@@ -63,6 +63,10 @@ body {
   font: 17px/1.45 var(--font-text);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img {
   display: block;
   width: 100%;
@@ -222,6 +226,12 @@ h4 {
   margin-top: 16px;
 }
 
+/* Hidden until there are photos in them. */
+.group:not(:has(.photo)),
+.shoot:not(:has(.photo)) {
+  display: none;
+}
+
 /* A row of photos. Photos in a row line up at the same height because each
    one grows in step with its shape (--ratio is width divided by height). */
 .row {
@@ -254,6 +264,10 @@ figcaption {
   padding-top: 8px;
   color: var(--text-soft);
   font-size: 15px;
+}
+
+figcaption:empty {
+  display: none;
 }
 
 /* Shoot names. js/gallery.js turns each shoot's title into a button. */

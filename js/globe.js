@@ -49,10 +49,8 @@
     const count = place.photos.length;
     const button = document.createElement("button");
     button.type = "button";
-    button.append(
-      textSpan(place.name),
-      textSpan(count + (count === 1 ? " photo" : " photos"))
-    );
+    button.append(textSpan(place.name));
+    if (count) button.append(textSpan(count + (count === 1 ? " photo" : " photos")));
     button.addEventListener("click", function () {
       choose(place, true);
     });

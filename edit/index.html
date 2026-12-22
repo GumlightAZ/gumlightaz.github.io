@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <!-- Only this website and GitHub can be contacted from this page. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; form-action 'none'">
+  <title>Edit Gumlight</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="edit.css">
+  <script type="module" src="editor.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <strong>Edit Gumlight</strong>
+    <p class="status" role="status"></p>
+    <button type="button" id="undo" disabled>Undo</button>
+    <a href="/" target="_blank" rel="noopener">See live site</a>
+    <button type="button" id="publish" class="main" disabled>Publish</button>
+  </header>
+
+  <main class="work" hidden>
+    <iframe src="page.html" title="Your page. Click a photo or words to change them."></iframe>
+    <aside class="panel" aria-live="polite"></aside>
+  </main>
+
+  <section class="sign-in" hidden>
+    <h1>Unlock editing</h1>
+    <p>Anyone can open this page, but only someone with your key can change the site. You do this once on each computer.</p>
+    <ol>
+      <li>
+        <a id="make-key" target="_blank" rel="noopener">Open GitHub's key page</a>. The name, how long it lasts and what it can do are filled in for you.
+      </li>
+      <li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then pick <b id="repository"></b>.</li>
+      <li>Check that Permissions shows <b>Contents: Read and write</b>. Click <b>Generate token</b>, then copy the key.</li>
+      <li>Paste it here.</li>
+    </ol>
+    <form>
+      <label for="key">Your key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false" required>
+      <label class="tick"><input id="remember" type="checkbox" checked> Remember it on this computer. Untick this if other people use it.</label>
+      <button class="main">Unlock</button>
+      <p class="error" role="alert"></p>
+    </form>
+    <p class="hint">Treat the key like a password. Don't send it to anyone or put it in a message.</p>
+  </section>
+
+  <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+</body>
+</html>

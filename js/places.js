@@ -1,4 +1,4 @@
-/* The places on the map.
+/* The places on the map. The easy way to change them is the editing page, /edit/.
 
    To add a place, copy the example below, paste it above the closing ]; and
    change the details.

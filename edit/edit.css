@@ -1,0 +1,311 @@
+/* The editing page. */
+
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("../fonts/libre-franklin.woff2") format("woff2");
+  font-weight: 100 900;
+}
+
+/* Used to redraw the picture people see when the link is shared. */
+@font-face {
+  font-family: "Libre Caslon Condensed";
+  src: url("../fonts/libre-caslon-condensed.woff2") format("woff2");
+}
+
+:root {
+  --blue: #1b5f86;
+  --line: #c9cdd0;
+  --soft: #565a5d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  background: #ffffff;
+  color: #1b1c1d;
+  font: 16px/1.45 "Libre Franklin", system-ui, sans-serif;
+}
+
+a {
+  color: var(--blue);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--blue);
+}
+
+button:disabled {
+  color: #6f7478;
+  cursor: default;
+}
+
+button.main {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #ffffff;
+}
+
+button.main:disabled {
+  border-color: var(--line);
+  background: #eceeef;
+  color: #6f7478;
+}
+
+button.danger {
+  color: #a3161b;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #868c90;
+  border-radius: 4px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.hint {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.error {
+  color: #a3161b;
+}
+
+/* Top bar */
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.status {
+  flex: 1 1 200px;
+  color: var(--soft);
+}
+
+.status.error {
+  color: #a3161b;
+}
+
+/* Page on the left, choices on the right */
+
+.work {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+iframe {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
+
+.panel {
+  display: flex;
+  flex: 0 0 340px;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+}
+
+.panel label + input,
+.panel label + textarea {
+  margin-top: -8px;
+}
+
+.panel .preview {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  background: #eceeef;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.choices {
+  display: grid;
+  gap: 8px;
+}
+
+.choices button {
+  text-align: left;
+}
+
+.picker {
+  position: relative;
+  cursor: crosshair;
+}
+
+.picker img {
+  display: block;
+  width: 100%;
+}
+
+.picker i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #c4161c;
+  pointer-events: none;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.thumbs button {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+}
+
+.thumbs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.thumbs [aria-pressed="false"] img {
+  opacity: 0.45;
+}
+
+.thumbs [aria-pressed="true"]::after {
+  content: "\2713";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 22px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #ffffff;
+  line-height: 22px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .work {
+    flex-direction: column;
+  }
+
+  .panel {
+    flex: 0 0 44%;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+/* Unlock screen */
+
+.sign-in {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  overflow-y: auto;
+}
+
+.sign-in ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.sign-in form {
+  display: grid;
+  gap: 10px;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 400;
+}
+
+.tick input {
+  width: 20px;
+  min-height: 20px;
+}
+
+.sign-in form button {
+  justify-self: start;
+}
