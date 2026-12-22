@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gumlightaz.github.io/sitemap.xml

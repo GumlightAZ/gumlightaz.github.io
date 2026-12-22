@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Gumlight
+   1. Colours and fonts (change these first)
+   2. Basics
+   3. Top of the page
+   4. Photo sections
+   5. Map
+   6. About
+   7. Large photo view
+   8. Page not found
+   ========================================================================== */
+
+
+/* 1. Colours and fonts
+   ========================================================================== */
+
+@font-face {
+  font-family: "Libre Caslon Condensed";
+  src: url("../fonts/libre-caslon-condensed.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  src: url("../fonts/libre-franklin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --page: #ffffff;              /* page background */
+  --text: #1b1c1d;              /* main text */
+  --text-soft: #565a5d;         /* captions and small text */
+  --map-top: #b9ced9;           /* map background, top */
+  --map-bottom: #dfe9ed;        /* map background, bottom */
+
+  --font-heading: "Libre Caslon Condensed", "Times New Roman", serif;
+  --font-text: "Libre Franklin", system-ui, sans-serif;
+
+  --side: 3%;                   /* space at the left and right of the page */
+  --gap: 18px;                  /* space between photos */
+}
+
+
+/* 2. Basics
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 17px/1.45 var(--font-text);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(56px, 8vw, 108px);
+  line-height: 0.95;
+}
+
+h3 {
+  font-size: 34px;
+  line-height: 1;
+}
+
+h4 {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+:focus-visible {
+  outline: 3px solid #1b5f86;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--side);
+  top: -80px;
+  z-index: 10;
+  padding: 12px 18px;
+  background: var(--page);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* 3. Top of the page
+   ========================================================================== */
+
+.hero {
+  --drop: max(0px, calc(125px - 14vw));   /* moves the photo down on phones */
+  position: relative;
+  height: clamp(540px, 66.5vw, 1300px);
+  overflow: hidden;
+  background: #f3f4f8;                    /* matches the sky in the photo */
+}
+
+.hero-photo {
+  position: absolute;
+  inset: var(--drop) 0 0;
+  height: calc(100% - var(--drop));
+  object-fit: cover;
+  object-position: 66% 25%;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--drop));
+  mask-image: linear-gradient(transparent, #000 var(--drop));
+}
+
+.menu {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(14px, 2vw, 26px);
+  padding: 14px var(--side);
+}
+
+.menu a {
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.hero h1 {
+  position: relative;
+  padding-top: 4px;
+  font-size: clamp(88px, 14.8vw, 240px);
+  line-height: 0.8;
+  text-align: center;
+}
+
+.intro {
+  max-width: 60ch;
+  padding: 36px var(--side) 68px;
+  font-size: clamp(22px, 2.3vw, 31px);
+  line-height: 1.25;
+}
+
+
+/* 4. Photo sections
+   ========================================================================== */
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  padding: 0 var(--side) 76px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+.group + .group {
+  margin-top: 16px;
+}
+
+/* A row of photos. Photos in a row line up at the same height because each
+   one grows in step with its shape (--ratio is width divided by height). */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.row + .row {
+  margin-top: var(--gap);
+}
+
+.row > * {
+  flex: calc(var(--ratio, 1) * 10) 1 calc(var(--ratio, 1) * 200px);
+  min-width: 0;
+}
+
+/* For photos that are too small to stretch across a big screen. */
+.row.small {
+  max-width: 900px;
+}
+
+.photo {
+  display: block;
+  background: #eceeef;
+  cursor: zoom-in;
+}
+
+figcaption {
+  padding-top: 8px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+/* Shoot names. js/gallery.js turns each shoot's title into a button. */
+.shoots-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 40px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+
+.tabs button {
+  min-height: 46px;
+  color: var(--text-soft);
+  font-size: 18px;
+}
+
+.tabs button:hover,
+.tabs [aria-pressed="true"] {
+  color: var(--text);
+  text-decoration: underline 2px;
+  text-underline-offset: 6px;
+}
+
+.shoot h4 {
+  margin: 14px 0 10px;
+}
+
+.js .shoot h4,
+.js .shoot:not(.open) {
+  display: none;
+}
+
+
+/* 5. Map
+   ========================================================================== */
+
+.map {
+  position: relative;
+  min-height: clamp(700px, 63vw, 880px);
+  overflow: hidden;
+  background: linear-gradient(var(--map-top), var(--map-bottom) 78%);
+}
+
+.globe {
+  position: absolute;
+  left: -6vw;
+  top: 22px;
+  width: min(74vw, 1060px);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.globe:active {
+  cursor: grabbing;
+}
+
+.globe img,
+.globe canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.globe canvas,
+.pin {
+  visibility: hidden;
+}
+
+.globe.ready canvas {
+  visibility: visible;
+}
+
+.globe.ready img {
+  visibility: hidden;
+}
+
+.pin {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #ffffff;
+}
+
+.pin::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px rgb(255 255 255 / 0.38), 0 1px 5px rgb(20 40 52 / 0.5);
+}
+
+.pin.chosen::before {
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 0 8px rgb(255 255 255 / 0.38), 0 1px 5px rgb(20 40 52 / 0.5);
+}
+
+.pin span {
+  position: absolute;
+  left: 38px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgb(20 40 52 / 0.75);
+}
+
+.places {
+  position: relative;
+  margin-left: 68vw;
+  padding: 60px 3vw 60px 0;
+}
+
+.places h2 {
+  font-size: clamp(40px, 4.4vw, 62px);
+}
+
+.place-list {
+  display: grid;
+  justify-items: start;
+  margin: 26px 0 30px;
+}
+
+.place-list button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 21px;
+}
+
+.place-list [aria-pressed="true"] span:first-child {
+  border-bottom: 2px solid;
+}
+
+.place-list span + span {
+  font-size: 14px;
+}
+
+.place-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.place-photos img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.map + .section {
+  padding-top: 76px;
+}
+
+@media (max-width: 900px) {
+  .map {
+    min-height: 0;
+    padding-bottom: 48px;
+  }
+
+  .globe {
+    position: relative;
+    top: 0;
+    width: 112vw;
+  }
+
+  .places {
+    margin: 0;
+    padding: 8px var(--side) 0;
+  }
+}
+
+
+/* 6. About
+   ========================================================================== */
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 28px 5%;
+  padding: 0 var(--side) 64px;
+}
+
+.about h2 {
+  flex: 3 1 340px;
+}
+
+.about-text {
+  display: grid;
+  flex: 2 1 320px;
+  gap: 14px;
+  font-size: 18px;
+}
+
+.about-text a {
+  display: inline-block;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  padding: 0 var(--side) 28px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+
+/* 7. Large photo view
+   ========================================================================== */
+
+.viewer {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--page);
+  color: var(--text);
+}
+
+.viewer[open] {
+  display: flex;
+  flex-direction: column;
+  animation: appear 0.18s ease-out;
+}
+
+.viewer-photo {
+  flex: 1;
+  min-height: 0;
+  padding: 20px var(--side) 0;
+}
+
+.viewer-photo img {
+  height: 100%;
+  object-fit: contain;
+}
+
+.viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 28px;
+  padding: 10px var(--side) 14px;
+}
+
+.viewer-buttons {
+  display: flex;
+  gap: 26px;
+}
+
+.viewer-buttons button {
+  min-height: 46px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+
+/* 8. Page not found
+   ========================================================================== */
+
+.not-found {
+  display: grid;
+  align-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  padding: var(--side);
+}
+
+.not-found h1 {
+  font-size: clamp(56px, 8vw, 108px);
+  line-height: 0.95;
+}
